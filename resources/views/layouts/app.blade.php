@@ -19,7 +19,7 @@
          <div class="collapse navbar-collapse" id="navbarNav">
              <ul class="navbar-nav ms-auto">
                	<li class="nav-item">
-                    <a href="/projects" class="nav-link">Projects</a>
+                    <a href="/project" class="nav-link">Projects</a>
                 </li>
                	<li class="nav-item">
                     <a href="/about" class="nav-link">About</a>

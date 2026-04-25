@@ -13,17 +13,17 @@
         </div>
         <div class="row mt-4 text-center">
             <div class="col-md-4">
-                @component('components.card', ['title' => 'pengalaman'])
+                @component('components.card', ['title' => 'pengalaman', 'attr' => '', 'beforeBody' => ''])
                         Saya memiliki pengalaman dalam mengembangkan aplikasi laravel dan vue
                 @endcomponent
             </div>
             <div class="col-md-4">
-                @component('components.card', ['title' => 'Project'])
+                @component('components.card', ['title' => 'Project', 'attr' => '', 'beforeBody' => ''])
                     10+ Project Selesai dengan baik
                 @endcomponent
             </div>
             <div class="col-md-4">
-                @component('components.card', ['title' => 'Client'])
+                @component('components.card', ['title' => 'Client', 'attr' => '', 'beforeBody' => ''])
                     10 Client Selesai
                 @endcomponent
             </div>
