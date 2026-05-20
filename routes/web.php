@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 
 // PTM 3
 Route::get("/", [HomeController::class, "index"]);
@@ -16,10 +18,27 @@ Route::group(["prefix" => "project"], function() {
 });
 
 Route::get("/about", function () {
-    return view("pages.about");
+        // return view("pages.about");
 });
 
 Route::get("/contact", function () {
-    return view("pages.contact");
+    // return view("pages.contact");
 });
 // END PTM 4
+
+// PTM 8
+Route::group([
+    "prefix" => "admin",
+    "as" => "admin."
+], function() {
+    Route::get("/", [AdminController::class, 'index'])->name('index');
+
+    Route::resource("project", AdminProjectController::class);
+    // Route::group([
+    //         "prefix" => "project",
+    //         "as" => "project."
+    //     ],
+    //     function() {
+    // });
+});
+// END PTM 8
