@@ -8,13 +8,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-                <a href="/project" class="nav-link">Projects</a>
+                <a href="/home" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
             </li>
             <li class="nav-item">
-                <a href="/about" class="nav-link">About</a>
+                <a href="/project" class="nav-link {{ request()->routeIs('project.index') ? 'active' : '' }}">Projects</a>
             </li>
             <li class="nav-item">
-                <a href="/contact" class="nav-link">Contact</a>
+                <a href="/about" class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+            </li>
+            <li class="nav-item">
+                <a href="/contact" class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
+            </li>
+            <li class="nav-item">
+                <a href="/auth" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Admin</a>
             </li>
             </ul>
         </div>

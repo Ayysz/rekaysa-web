@@ -16,7 +16,7 @@
         ])
 
         @include('components.success-message')
-        @include('components.error-message')
+        @include('components.error-message', ['is_clossable' => true])
         <!-- Added enctype to support file uploads -->
         <form action="{{ route('admin.project.store') }}" method="post" enctype="multipart/form-data">
             @csrf

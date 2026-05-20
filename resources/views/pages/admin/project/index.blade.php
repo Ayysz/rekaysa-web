@@ -21,7 +21,7 @@
             'attr' => 'shadow-sm',
         ])
             @include('components.success-message')
-            @include('components.error-message')
+            @include('components.error-message', ['is_clossable' => true])
             <table class="table table-striped table-bordered py-3" id="projectTable">
                 <thead>
                     <tr>

@@ -17,7 +17,7 @@
         ])
 
         @include('components.success-message')
-        @include('components.error-message')
+        @include('components.error-message', ['is_clossable' => true])
         <form action="{{ route('admin.project.update', $project->id) }}" method="post" enctype="multipart/form-data">
             @csrf
             @method('PUT')
