@@ -12,7 +12,10 @@
         <div class="container-fluid">
             <div class="d-flex justify-content-between mb-3 py-3">
                 <h2>Data Projects</h2>
-                <a href="{{ route('admin.project.create') }}"class="btn btn-primary">Tambah Project</a>
+                <header class="justify-content-end">
+                    <a href="{{ route('admin.project.create') }}"class="btn btn-primary">Tambah Project</a>
+                    <a href="{{ route('admin.project.exports.pdf') }}"class="btn btn-warning" target="_blank"> <i class="bi bi-download"></i>  Export PDF</a>
+                </header>
             </div>
         </div>
         @component('components.card', [

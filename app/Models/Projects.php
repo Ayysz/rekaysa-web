@@ -10,7 +10,8 @@ class Projects extends Model
 {
 
     use HasFactory;
-    protected $default_image = "https://www.transparenttextures.com/patterns/strange-bullseyes.png";
+    // protected $default_image = "https://www.transparenttextures.com/patterns/strange-bullseyes.png";
+    protected $default_image = "default.png";
 
     protected $fillable = [
         'title',
@@ -45,13 +46,28 @@ class Projects extends Model
         return $this->image !== "";
     }
 
-    protected function getCustomImageUrl(): string
+    protected function getCustomImageUrl($fn = 'asset'): string
     {
-        return (Str::startsWith($this->image, 'img/') ? asset($this->image) : asset("img/{$this->image}"));
+        return (Str::startsWith($this->image, 'img/') ? $fn($this->image) : $fn("img/{$this->image}"));
+    }
+
+    public function base64Image(): string
+    {
+        return $this->getCustomBase64Image();
+    }
+
+    protected function getCustomBase64Image(): string
+    {
+        return "data:image/{$this->getTypeImage()};base-64," . base64_encode(file_get_contents($this->getCustomImageUrl('public_path')));
+    }
+
+    protected function getTypeImage(): string
+    {
+        return Str::afterLast($this->image, '.');
     }
 
     protected function getDefaultImageUrl(): string
     {
-        return $this->default_image;
+        return asset("img/{$this->default_image}");
     }
 }

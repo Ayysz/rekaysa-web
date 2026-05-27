@@ -39,6 +39,9 @@ Route::group([
     Route::get("/", [AdminController::class, 'index'])->name('dashboard');
     Route::resource("project", AdminProjectController::class);
 
+    // START PTM 10
+    Route::get("/project/exports/pdf", [AdminProjectController::class, 'exportsPDF'])->name('project.exports.pdf');
+    // END PTM 10
 });
 // END PTM 8
 

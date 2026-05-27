@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Models\Projects;
 use Datatables;
@@ -137,5 +138,21 @@ class ProjectController extends Controller
         return redirect()
                 ->route('admin.project.index')
                 ->with('success', 'Data Projects Berhasil Dihapus');
+    }
+
+    public function exportsPDF()
+    {
+        try {
+            $datas = Projects::all();
+
+            $pdf = Pdf::loadView('pages.exports.project', ["projects" => $datas]);
+
+            $currentDate = date('Y-m-d');
+            $pdf->setOption('title', "Laporan Projects - $currentDate");
+            return $pdf->download("laporan_projects-$currentDate.pdf");
+        } catch (\Throwable $th) {
+            Log::error($th->getMessage());
+            return back()->with('error', $th->getMessage());
+        }
     }
 }
