@@ -27,6 +27,12 @@
     <script src="{{ asset('js/jquery-3.6.1.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 
+<script>
+        const API_TOKEN = {{ session("api_token") }};
+        console.log(API_TOKEN);
+    </script>
+
+
     @yield('script')
 </body>
 </html>
