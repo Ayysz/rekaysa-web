@@ -15,8 +15,10 @@ class ForceJson
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Enforce the JSON accept header before processing the request
-        $request->headers->set('Accept', 'application/json');
+        if ($request->is('api/*')) {
+            // Enforce the JSON accept header before processing the request
+            $request->headers->set('Accept', 'application/json');
+        }
 
         return $next($request);
     }

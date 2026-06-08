@@ -18,10 +18,27 @@ class UserController extends BaseApiController
      */
     public function index(Request $request): JsonResponse
     {
-        $dataPerPage = $request->query('data_per_page', 15);
-        $users = User::latest()->paginate($dataPerPage);
+        $dataPerPage = $request->validate([
+            'data_per_page' => 'sometimes|integer|min:1|max:100',
+        ])['data_per_page'] ?? 15;
 
-        return $this->paginated($users, 'Users retrieved successfully.');
+        $ajax = $request->boolean('ajax');
+
+        $users = User::select([
+            'id', 'name', 'email', 'role', 'phone', 'address', 'created_at', 'updated_at'
+        ])->latest();
+
+        if ($ajax) {
+            return $this->success(
+                $users->get(),
+                'Users retrieved successfully.'
+            );
+        }
+
+        return $this->paginated(
+            $users->paginate($dataPerPage),
+            'Users retrieved successfully.'
+        );
     }
 
     /**

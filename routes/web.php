@@ -6,6 +6,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Auth\AdminAuthController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 
 // PTM 3
 Route::get("/", [HomeController::class, "index"])->name('home');
@@ -42,6 +43,10 @@ Route::group([
     // START PTM 10
     Route::get("/project/exports/pdf", [AdminProjectController::class, 'exportsPDF'])->name('project.exports.pdf');
     // END PTM 10
+
+    // START PTM 12
+    Route::resource("/user", AdminUserController::class);
+    // END PTM 12
 });
 // END PTM 8
 

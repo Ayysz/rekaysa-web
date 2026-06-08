@@ -36,6 +36,7 @@ class AdminAuthController extends Controller implements HasMiddleware
 
         if(Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            session(['api_token' => Auth::user()->createToken('auth-token')->plainTextToken]);
             return redirect()->intended(route('admin.dashboard'));
         }
 
